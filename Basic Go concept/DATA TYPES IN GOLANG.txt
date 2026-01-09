@@ -1,0 +1,196 @@
+🎯 DATA TYPES IN GOLANG (FULL EXPLANATION + EXAMPLES + EXERCISES)
+
+This is one of the most important foundations in Go.
+Let’s break it down very simply and clearly.
+
+⭐ WHAT ARE DATA TYPES?
+
+A data type tells Go what kind of value a variable will store.
+
+Example:
+
+age := 20        // int
+price := 10.5    // float64
+name := "Victor" // string
+isReady := true  // bool
+
+
+Go must know the type so it can:
+
+Allocate the correct memory
+
+Prevent invalid operations
+
+Keep your code safe and efficient
+
+⭐ MAIN DATA TYPES YOU MUST KNOW AS A BEGINNER
+
+Go has many data types, but these are the most important for now:
+
+1️⃣ int — Whole Numbers
+
+Used for numbers without decimals.
+
+Examples:
+
+var age int = 25
+score := 100
+balance := -50
+
+2️⃣ float32 / float64 — Decimal Numbers
+
+Go uses float64 by default (more precise).
+
+Examples:
+
+var height float64 = 1.75
+price := 99.99
+
+3️⃣ string — Text
+
+Strings use double quotes " ".
+
+Examples:
+
+name := "Victor"
+country := "Nigeria"
+
+
+A string is a collection of characters.
+
+4️⃣ bool — True or False
+
+Examples:
+
+isStudent := true
+isDay := false
+
+
+Useful in conditions (if/else).
+
+⭐ OTHER USEFUL TYPES (We’ll learn later)
+Type	Meaning
+byte	0–255 value (alias for uint8)
+rune	used for characters (alias for int32)
+array	fixed-size list
+slice	dynamic list
+map	key-value pair (like dictionary)
+struct	custom data type
+
+We will cover these later as you level up.
+
+⭐ TYPE INFERENCE (Go decides the type automatically)
+
+When you use :=, Go automatically chooses the type.
+
+Example:
+
+a := 10        // int
+b := 3.2       // float64
+c := "hello"   // string
+d := true      // bool
+
+
+This makes Go clean and easy.
+
+⭐ CHECKING TYPE OF A VARIABLE
+
+You can print a variable’s type using fmt.Printf:
+
+name := "Victor"
+fmt.Printf("%T\n", name)  // string
+
+
+Try it with numbers, strings, and booleans.
+
+⭐ FULL CODE EXAMPLE
+package main
+
+import "fmt"
+
+func main() {
+
+    var age int = 20
+    var height float64 = 1.78
+    name := "Victor"
+    isCoder := true
+
+    fmt.Println(age)
+    fmt.Println(height)
+    fmt.Println(name)
+    fmt.Println(isCoder)
+
+    fmt.Printf("Type of age: %T\n", age)
+    fmt.Printf("Type of height: %T\n", height)
+    fmt.Printf("Type of name: %T\n", name)
+    fmt.Printf("Type of isCoder: %T\n", isCoder)
+}
+
+🧪 EXERCISES (DO THESE NEXT)
+
+Reply with your answers and I will correct them.
+
+Exercise 1
+
+Declare one variable for each type:
+
+int
+
+float64
+
+string
+
+bool
+
+Then print their values and print their types.
+
+Exercise 2
+
+Create these variables:
+
+title = "Golang Basics"
+
+pages = 180
+
+rating = 4.7
+
+isPublished = true
+
+Print them.
+
+Exercise 3
+
+Write a program that:
+
+Adds two ints
+
+Multiplies two floats
+
+Joins two strings (string concatenation)
+
+Example: "Hello" + "World"
+
+Exercise 4 (Important)
+
+Explain the difference between:
+
+int
+
+float64
+
+string
+
+bool
+
+in your own words.
+
+Exercise 5 — Bonus
+
+What is the output and why?
+
+a := 10
+b := 3.0
+fmt.Println(a + b)
+
+
+(Hint: Go does not allow mixing int + float64 directly.)

@@ -1,0 +1,290 @@
+🎯 WHAT ARE VARIABLES?
+
+A variable is a container that stores a value in your computer’s memory.
+
+Think of a variable like a box where you put information:
+
+A number
+
+A name
+
+True/false
+
+Decimal values
+
+In Go, every variable has:
+
+A name
+
+A type (int, string, bool, etc.)
+
+A value
+
+⭐ 3 WAYS TO DECLARE VARIABLES IN GOLANG
+1️⃣ Method 1 — var (Standard Way)
+
+This is the long, official method.
+
+Syntax:
+var variableName type = value
+
+Example:
+var age int = 20
+var name string = "Victor"
+
+You can also declare without assigning immediately:
+var score int
+score = 50
+
+2️⃣ Method 2 — Short Declaration :=
+
+This is the most used method in Golang because it's fast and clean.
+
+Syntax:
+variableName := value
+
+
+Go automatically detects the type.
+
+Examples:
+age := 19            // int
+name := "Victor"     // string
+price := 10.5        // float64
+isReady := true      // bool
+
+
+⚠️ This only works inside functions (not globally).
+
+3️⃣ Method 3 — Group Declaration
+
+Used to declare many variables at once:
+
+var (
+    name  string = "Victor"
+    age   int    = 20
+    score int
+)
+
+⭐ IMPORTANT: ZERO VALUES (VERY IMPORTANT IN GO)
+
+When you declare a variable without assigning a value, Go gives it a default value called a zero value.
+
+Type	Zero Value
+int	0
+float64	0
+string	"" (empty string)
+bool	false
+pointer	nil
+
+Example:
+
+var n int
+var s string
+var b bool
+
+fmt.Println(n)  // 0
+fmt.Println(s)  // ""
+fmt.Println(b)  // false
+
+⭐ CONSTANTS
+
+Constants are values that cannot change.
+
+const Pi = 3.14
+const Country = "Nigeria"
+
+
+You cannot do this:
+
+Pi = 4.2  // ❌ Error
+
+⭐ VARIABLE NAMING RULES (VERY IMPORTANT)
+
+Valid:
+
+Must start with a letter
+
+Cannot start with a number
+
+Can contain numbers after starting
+
+Cannot contain spaces
+
+Cannot use special characters except _
+
+Examples:
+
+age        // valid
+Age        // valid
+first_name // valid
+x1         // valid
+
+
+Invalid names:
+
+1age    ❌
+first-name ❌
+full name ❌
+
+⭐ DATA TYPES IN GO
+Type	Example
+int	10, -5
+float64	3.14
+string	"Hello"
+bool	true / false
+Examples:
+var a int = 10
+var b float64 = 2.5
+var c string = "Golang"
+var d bool = true
+
+⭐ VARIABLE SCOPE
+
+Where a variable can be used.
+
+1. Local Variable
+
+Declared inside a function → only usable in that function.
+
+func main() {
+    name := "Victor"
+}
+
+
+You cannot use name outside main.
+
+2. Global Variable
+
+Declared outside any function → usable everywhere.
+
+var score int = 100
+
+func main() {
+    fmt.Println(score)
+}
+
+⭐ MEMORY CONCEPT (BEGINNER FRIENDLY)
+
+When you write:
+
+age := 20
+
+
+Go:
+
+Creates a space in RAM memory
+
+Stores the value 20
+
+Gives the box a name age
+
+Uses the type system to know how much memory to use
+
+⭐ PRACTICAL CODE EXAMPLES
+Example 1: Basic variables
+package main
+
+import "fmt"
+
+func main() {
+    var name string = "Victor"
+    age := 20
+    isStudent := true
+
+    fmt.Println(name)
+    fmt.Println(age)
+    fmt.Println(isStudent)
+}
+
+Example 2: Changing variable values
+package main
+
+import "fmt"
+
+func main() {
+    a := 10
+    fmt.Println(a)
+
+    a = 20
+    fmt.Println(a)
+}
+
+Example 3: Zero values
+package main
+
+import "fmt"
+
+func main() {
+    var x int
+    var y string
+    var z bool
+
+    fmt.Println(x)
+    fmt.Println(y)
+    fmt.Println(z)
+}
+
+🚀 EXERCISES (YOU MUST DO THESE)
+
+Reply with your answers and I’ll grade them.
+
+Exercise 1
+
+Declare the following variables using var:
+
+name (string)
+
+age (int)
+
+height (float64)
+
+isCoder (bool)
+
+Print them.
+
+Exercise 2
+
+Use the short syntax := to declare:
+
+country (string)
+
+year (int)
+
+isAdult (bool)
+
+Print them.
+
+Exercise 3
+
+Show examples of zero values for:
+
+int
+
+string
+
+bool
+
+Exercise 4
+
+Write a Go program that:
+
+Creates a variable x with value 10
+
+Prints it
+
+Changes value to 50
+
+Prints again
+
+Exercise 5 — Bonus (Hard)
+
+Why does this code cause an error?
+
+score := 100
+
+func main() {
+    fmt.Println(score)
+}
+
+
+Explain the reason.

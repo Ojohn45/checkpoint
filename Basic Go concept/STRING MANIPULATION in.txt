@@ -1,0 +1,211 @@
+STRING MANIPULATION in Golang.
+This is one of the MOST important skills you need for the Piscine, interviews, and real-world Go projects.
+
+I’ll teach you:
+
+What strings really are (important!)
+
+Indexing & slicing
+
+Length
+
+Looping through strings
+
+Converting between string ↔ byte ↔ rune
+
+Common operations (uppercase, lowercase, trimming)
+
+Searching inside strings
+
+Replacing text
+
+Splitting and joining
+
+Exercises + mini projects
+
+Let’s begin.
+
+⭐ 1. What is a String in Golang?
+
+A Go string is a read-only slice of bytes.
+
+Important points:
+
+Strings are made of bytes, not characters
+
+Non-English characters (like emojis or Yoruba letters) use multiple bytes
+
+Therefore you cannot directly index characters using string[index] when working with Unicode
+
+Example:
+
+s := "Go"
+fmt.Println([]byte(s))  // [71 111]
+
+⭐ 2. Getting Length of String
+len() returns number of bytes, not characters.
+s := "GoLang"
+fmt.Println(len(s))  // 6
+
+For characters (runes), use:
+fmt.Println(utf8.RuneCountInString(s))
+
+⭐ 3. Indexing (Byte indexing)
+s := "Hello"
+fmt.Println(s[0])        // 72 (byte of 'H')
+fmt.Printf("%c\n", s[0]) // H
+
+⭐ 4. Slicing Strings
+
+Same as slicing slices:
+
+s := "Golang"
+
+fmt.Println(s[0:2])  // "Go"
+fmt.Println(s[2:])   // "lang"
+fmt.Println(s[:4])   // "Gola"
+
+
+⚠️ WARNING: Slicing works on bytes, so be careful with emoji strings.
+
+⭐ 5. Looping Through Strings
+Loop through bytes:
+s := "Go"
+for i := 0; i < len(s); i++ {
+    fmt.Printf("%d ", s[i])
+}
+
+Loop through characters (Unicode-safe):
+for _, r := range "Go🔥" {
+    fmt.Printf("%c ", r)
+}
+
+⭐ 6. Converting Strings
+To bytes:
+b := []byte("Hi")
+fmt.Println(b)  // [72 105]
+
+To runes (Unicode-safe):
+r := []rune("Hi🔥")
+fmt.Println(r)  
+
+⭐ 7. Common String Operations
+Uppercase / Lowercase
+strings.ToUpper("victor")  // "VICTOR"
+strings.ToLower("GoLang")  // "golang"
+
+Trim spaces
+strings.TrimSpace("  hello  ") // "hello"
+
+Check prefix / suffix
+strings.HasPrefix("Golang", "Go") // true
+strings.HasSuffix("program.go", ".go") // true
+
+Replace text
+strings.ReplaceAll("I love Go", "Go", "Golang")
+
+Count occurrences
+strings.Count("banana", "a") // 3
+
+Split string
+words := strings.Split("Go is fast", " ")
+
+Join strings
+result := strings.Join([]string{"Go", "is", "fun"}, "-")
+
+⭐ 8. Finding text inside string
+Contains
+strings.Contains("Golang", "go")    // false (case sensitive)
+strings.Contains("Golang", "Go")    // true
+
+Index of a substring
+strings.Index("Hello world", "world") // 6
+
+⭐ 9. Builder (Fastest way to build strings)
+
+When joining many strings, use strings.Builder:
+
+var b strings.Builder
+
+b.WriteString("Go")
+b.WriteString("lang")
+
+fmt.Println(b.String())  // "Golang"
+
+⭐ 10. Rune-safe Reverse String (important)
+func Reverse(s string) string {
+    runes := []rune(s)
+    for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+        runes[i], runes[j] = runes[j], runes[i]
+    }
+    return string(runes)
+}
+
+🎯 EXERCISES (YOU MUST DO THESE)
+
+Send your answers, I will correct them.
+
+Exercise 1
+
+Print:
+
+byte length of "Hello"
+
+rune length of "Hello🔥"
+
+Exercise 2
+
+Given:
+
+s := "Golang"
+
+
+Print:
+
+"Go"
+
+"lang"
+
+"Gola"
+
+(with slicing)
+
+Exercise 3
+
+Loop through "Go🔥" and print each character on a new line (Unicode safe).
+
+Exercise 4
+
+Write a program that converts a string to:
+
+uppercase
+
+lowercase
+
+trimmed version
+
+Exercise 5
+
+Split this string and print each word:
+
+"I love learning Golang"
+
+Exercise 6 — Hard
+
+Explain why this blows up:
+
+s := "🔥"
+fmt.Println(s[0])
+
+
+(Hint: think about bytes vs rune size)
+
+🎁 Mini Projects
+
+When you finish the exercises, we will do:
+
+✔ Mini Project 1: Reverse a string (unicode-safe)
+✔ Mini Project 2: Count vowels
+✔ Mini Project 3: Word frequency counter
+✔ Mini Project 4: Remove duplicate characters
+✔ Mini Project 5: Caesar cipher encryption

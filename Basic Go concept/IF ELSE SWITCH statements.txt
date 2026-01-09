@@ -1,0 +1,232 @@
+IF / ELSE / SWITCH statements in Golang.
+These are essential for decision making in your programs. I’ll break it down with explanation, syntax, examples, best practices, and exercises.
+
+⭐ 1. IF STATEMENT
+
+The if statement executes a block of code only if a condition is true.
+
+Syntax:
+if condition {
+    // code to execute if condition is true
+}
+
+Example:
+package main
+import "fmt"
+
+func main() {
+    age := 20
+    if age >= 18 {
+        fmt.Println("You are an adult")
+    }
+}
+
+
+Output: You are an adult
+
+⭐ 2. IF / ELSE STATEMENT
+
+Executes one block if true, another if false.
+
+Syntax:
+if condition {
+    // code if true
+} else {
+    // code if false
+}
+
+Example:
+age := 16
+if age >= 18 {
+    fmt.Println("Adult")
+} else {
+    fmt.Println("Minor")
+}
+
+
+Output: Minor
+
+⭐ 3. ELSE IF / CHAINING CONDITIONS
+
+Check multiple conditions.
+
+Syntax:
+if condition1 {
+    // code1
+} else if condition2 {
+    // code2
+} else {
+    // code3
+}
+
+Example:
+score := 85
+
+if score >= 90 {
+    fmt.Println("A grade")
+} else if score >= 75 {
+    fmt.Println("B grade")
+} else if score >= 60 {
+    fmt.Println("C grade")
+} else {
+    fmt.Println("Fail")
+}
+
+
+Output: B grade
+
+⭐ 4. SHORT STATEMENT WITH IF
+
+Go allows declaring a variable inside the if statement.
+
+Syntax:
+if x := 10; x > 5 {
+    fmt.Println("x is greater than 5")
+}
+
+
+x is only available inside the if block.
+
+⭐ 5. SWITCH STATEMENT
+
+switch is used for multiple conditions, often replacing long if-else-if chains.
+
+Syntax:
+switch expression {
+case value1:
+    // code1
+case value2:
+    // code2
+default:
+    // default code
+}
+
+Example:
+day := 3
+
+switch day {
+case 1:
+    fmt.Println("Monday")
+case 2:
+    fmt.Println("Tuesday")
+case 3:
+    fmt.Println("Wednesday")
+default:
+    fmt.Println("Another day")
+}
+
+
+Output: Wednesday
+
+⭐ 6. SWITCH WITHOUT EXPRESSION
+
+Switch can act like if-else-if without a value.
+
+score := 80
+
+switch {
+case score >= 90:
+    fmt.Println("A")
+case score >= 75:
+    fmt.Println("B")
+case score >= 60:
+    fmt.Println("C")
+default:
+    fmt.Println("Fail")
+}
+
+
+Output: B
+
+⭐ 7. MULTIPLE CASE VALUES
+day := 6
+
+switch day {
+case 6, 7:
+    fmt.Println("Weekend")
+default:
+    fmt.Println("Weekday")
+}
+
+
+Output: Weekend
+
+⭐ 8. BREAK AND FALLTHROUGH
+
+break → exit switch (default in Go)
+
+fallthrough → continue to next case
+
+n := 2
+switch n {
+case 1:
+    fmt.Println("One")
+case 2:
+    fmt.Println("Two")
+    fallthrough
+case 3:
+    fmt.Println("Three")
+}
+
+
+Output:
+
+Two
+Three
+
+⭐ 9. IF / SWITCH BEST PRACTICES
+
+Prefer switch over long if-else-if chains
+
+Use short declaration in if for temporary variables
+
+Always include default in switch for safety
+
+Use boolean expressions in switch if no single value
+
+🎯 EXERCISES
+Exercise 1 — IF / ELSE
+
+Write a program:
+
+Input age
+
+Print "Adult" if age >= 18
+
+Print "Minor" if age < 18
+
+Exercise 2 — ELSE IF
+
+Write a program:
+
+Input score
+
+Print grade based on:
+
+Score	Grade
+90–100	A
+75–89	B
+60–74	C
+<60	F
+Exercise 3 — SHORT IF
+
+Use short declaration to check:
+
+If a number is positive, print "Positive"
+
+Otherwise, print "Negative or zero"
+
+Exercise 4 — SWITCH (with expression)
+
+Input day as integer (1–7)
+Print the day of the week (Monday, Tuesday … Sunday)
+
+Exercise 5 — SWITCH WITHOUT EXPRESSION
+
+Input score
+Use switch without expression to assign grades (same as exercise 2)
+
+Exercise 6 — MULTIPLE CASE
+
+Input day
+Print "Weekend" for 6 or 7, "Weekday" for 1–5

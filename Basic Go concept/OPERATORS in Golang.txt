@@ -1,0 +1,251 @@
+OPERATORS in Golang.
+Operators are the building blocks of programming logic — they allow you to perform calculations, compare values, and make decisions.
+
+I’ll explain:
+
+Arithmetic operators
+
+Comparison operators
+
+Logical operators
+
+Assignment operators
+
+Unary operators
+
+Bitwise operators
+
+Examples
+
+Exercises + mini-projects
+
+⭐ 1. ARITHMETIC OPERATORS
+
+Used to perform mathematical calculations.
+
+Operator	Meaning	Example
++	Addition	a + b
+-	Subtraction	a - b
+*	Multiplication	a * b
+/	Division	a / b
+%	Modulus (remainder)	a % b
+Example:
+package main
+import "fmt"
+
+func main() {
+    a := 10
+    b := 3
+
+    fmt.Println(a + b)  // 13
+    fmt.Println(a - b)  // 7
+    fmt.Println(a * b)  // 30
+    fmt.Println(a / b)  // 3  (integer division)
+    fmt.Println(a % b)  // 1
+}
+
+⭐ 2. COMPARISON OPERATORS
+
+Used to compare two values.
+They return true or false.
+
+Operator	Meaning	Example
+==	Equal to	a == b
+!=	Not equal to	a != b
+>	Greater than	a > b
+<	Less than	a < b
+>=	Greater than or equal	a >= b
+<=	Less than or equal	a <= b
+Example:
+a := 10
+b := 5
+
+fmt.Println(a == b)  // false
+fmt.Println(a != b)  // true
+fmt.Println(a > b)   // true
+fmt.Println(a < b)   // false
+
+⭐ 3. LOGICAL OPERATORS
+
+Used to combine conditions.
+
+Operator	Meaning
+&&	AND → true if both true
+||	OR  → true if one is true
+!	NOT → reverse boolean
+Example:
+a := true
+b := false
+
+fmt.Println(a && b)  // false
+fmt.Println(a || b)  // true
+fmt.Println(!a)      // false
+
+⭐ 4. ASSIGNMENT OPERATORS
+
+Used to store values in variables.
+
+Operator	Meaning	Example
+=	Simple assignment	a = 5
++=	Add & assign	a += 3 → a = a + 3
+-=	Subtract & assign	a -= 2 → a = a - 2
+*=	Multiply & assign	a *= 2
+/=	Divide & assign	a /= 2
+%=	Modulus & assign	a %= 2
+Example:
+a := 10
+a += 5
+fmt.Println(a)  // 15
+
+a *= 2
+fmt.Println(a)  // 30
+
+⭐ 5. UNARY OPERATORS
+
+++ → increment by 1
+
+-- → decrement by 1
+
++ → positive
+
+- → negative
+
+Example:
+a := 5
+a++
+fmt.Println(a)  // 6
+
+a--
+fmt.Println(a)  // 5
+
+b := -10
+fmt.Println(-b) // 10
+
+
+⚠️ ++ and -- cannot be used in expressions, only as standalone statements.
+
+⭐ 6. BITWISE OPERATORS
+
+Operate on binary representation of numbers.
+
+Operator	Meaning
+&	AND
+|	Or
+^	XOR
+&^	AND NOT (clear bits)
+<<	Left shift
+>>	Right shift
+Example:
+a := 5   // 0101
+b := 3   // 0011
+
+fmt.Println(a & b)   // 1  (0001)
+fmt.Println(a | b)   // 7  (0111)
+fmt.Println(a ^ b)   // 6  (0110)
+fmt.Println(a &^ b)  // 4  (0100)
+fmt.Println(a << 1)  // 10 (1010)
+fmt.Println(a >> 1)  // 2  (0010)
+
+⭐ 7. OPERATOR PRECEDENCE (Important!)
+
+From highest → lowest:
+
+* / % << >> & &^
+
++ - | ^
+
+== != < <= >= >
+
+&&
+
+||
+
+Example:
+
+a := 3 + 2*5   // 3 + (2*5) = 13
+
+⭐ 8. EXAMPLES COMBINED
+a := 10
+b := 3
+
+if a%b == 1 && a > b {
+    fmt.Println("Condition passed")
+}
+
+🎯 EXERCISES
+Exercise 1 — Arithmetic
+
+Write a program to:
+
+Take two numbers
+
+Print sum, difference, product, division, remainder
+
+Exercise 2 — Comparison
+
+Check if a number is:
+
+Positive
+
+Negative
+
+Zero
+
+Print the result using comparison operators.
+
+Exercise 3 — Logical
+
+Write a program:
+
+age := 20
+
+hasID := true
+Check if user can enter a club:
+
+Age >= 18 AND hasID → allowed
+
+Else → not allowed
+
+Exercise 4 — Assignment
+
+Start with x := 10 and update it:
+
+Add 5
+
+Multiply by 2
+
+Subtract 3
+
+Print after each operation
+
+Exercise 5 — Unary
+
+Write a program that:
+
+Increments a number by 1
+
+Decrements another number by 1
+
+Print results
+
+Exercise 6 — Bitwise
+
+Given:
+
+a := 12  // 1100
+b := 5   // 0101
+
+
+Print results of:
+
+a & b
+
+a | b
+
+a ^ b
+
+a &^ b
+
+a << 1
+
+b >> 1
